@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { signIn, useSession } from "next-auth/react";
 import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -64,7 +65,7 @@ function LoginContent() {
           <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-2xl text-primary font-black shadow-md shadow-primary/15">
             📹
           </div>
-          <h2 className="text-2xl font-black uppercase tracking-tight">Sign In to Veo 3.1 Generator</h2>
+          <h2 className="text-2xl font-black uppercase tracking-tight">Sign In to sceneforger</h2>
           <p className="text-xs font-semibold text-secondary-text leading-relaxed px-2">
             Choose your preferred sign-in method: Google Account or custom MuAPI Key.
           </p>
@@ -158,7 +159,9 @@ function LoginContent() {
         <div className="flex items-start gap-2.5 bg-primary/5 border border-primary/10 p-3.5 rounded text-[11px] leading-relaxed text-secondary-text">
           <FaInfoCircle className="text-primary text-xs shrink-0 mt-0.5" />
           <span>
-            By signing in, you agree to our Terms of Service. API keys are kept secure and encrypted for generation calls.
+            By signing in, you agree to our{" "}
+            <Link href="/terms" className="text-primary underline">Terms of Service</Link> and{" "}
+            <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>. API keys are kept secure and encrypted for generation calls.
           </span>
         </div>
       </div>

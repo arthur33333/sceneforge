@@ -43,6 +43,7 @@ export default function Navbar() {
         { name: "Workspace", path: "/" },
         { name: "Gallery", path: "/gallery" },
         { name: "Pricing", path: "/pricing" },
+        { name: "About", path: "/about" },
       ];
 
   const handleSaveApiKey = async (e) => {

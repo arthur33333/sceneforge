@@ -4,7 +4,10 @@
  */
 
 const config = {
-  appName: "Veo31 Generator",
+  appName: "sceneforger",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "https://sceneforger.netlify.app",
+  description:
+    "sceneforger is an AI video studio that turns text prompts and images into cinematic, high-quality videos in minutes.",
   auth: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID,
