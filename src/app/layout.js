@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 const font = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata = {
-  title: "Veo 3.1 - Premium AI Generator",
+  title: "sceneforger - Premium AI Generator",
   description: "The next evolution of AI video generation.",
 };
 
