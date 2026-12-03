@@ -1,5 +1,6 @@
 "use client";
 
+import Footer from "@/components/Footer";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -307,7 +308,7 @@ export default function CreationsPage() {
                       if (selectedImage.status !== "completed") return;
                       setDownloading(true);
                       const downloadUrl = selectedImage.videoFiles?.[0] || selectedImage.imageUrl;
-                      await downloadMedia(downloadUrl, `veo31-${selectedImage.id}.mp4`);
+                      await downloadMedia(downloadUrl, `sceneforger-${selectedImage.id}.mp4`);
                       setDownloading(false);
                     }}
                     disabled={downloading || selectedImage.status !== "completed"}
@@ -347,6 +348,9 @@ export default function CreationsPage() {
           scrollbar-width: none;
         }
       `}</style>
+      <div className="mt-12 -mx-4 md:-mx-12 -mb-4 md:-mb-12">
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Footer from "@/components/Footer";
 import { useSession, signIn } from "next-auth/react";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -248,7 +249,7 @@ export default function Home() {
   const pollStatus = async (requestId, metadata) => {
     setStatusMessage("Processing...");
     try {
-      const res = await fetch("/api/sceneforger/check-status", {
+      const res = await fetch("/api/veo31/check-status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ requestId, metadata }),
@@ -326,7 +327,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           className="text-3xl md:text-5xl font-bold text-foreground tracking-tight"
         >
-          Veo 3.1 Studio
+          sceneforger
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: -10 }}
@@ -349,7 +350,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">
-                Veo 3.1 Generator
+                sceneforger Generator
               </h2>
               <p className="text-[10px] text-muted">Advanced Video Engine</p>
             </div>
@@ -691,6 +692,9 @@ export default function Home() {
           scrollbar-width: none;
         }
       `}</style>
+      <div className="mt-12 -mx-4 md:-mx-8 -mb-4 md:-mb-8 self-stretch">
+        <Footer />
+      </div>
     </div>
   );
 }
