@@ -230,7 +230,7 @@ export default function Home() {
         payload.images_list = imagesList;
       }
 
-      const res = await fetch("/api/veo31", {
+      const res = await fetch("/api/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -248,7 +248,7 @@ export default function Home() {
   const pollStatus = async (requestId, metadata) => {
     setStatusMessage("Processing...");
     try {
-      const res = await fetch("/api/veo31/check-status", {
+      const res = await fetch("/api/sceneforger/check-status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ requestId, metadata }),
@@ -648,7 +648,7 @@ export default function Home() {
                   <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <button
                       onClick={() =>
-                        downloadMedia(resultUrl, `veo31-${Date.now()}.mp4`)
+                        downloadMedia(resultUrl, `sceneforger-${Date.now()}.mp4`)
                       }
                       className="p-3 bg-white/90 hover:bg-white text-black rounded-full shadow-2xl transition-all hover:scale-110 active:scale-90"
                     >
